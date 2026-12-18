@@ -1,0 +1,126 @@
+{
+  "stats": {
+    "translatedLines": 2584,
+    "totalLines": 2628,
+    "translatedZones": 13,
+    "systemLines": 1324
+  },
+  "quotes": [
+    {
+      "place": "Dauna Mine",
+      "speaker": "Gary",
+      "es": "Y bueno, hasta el bicho más picante...",
+      "en": "Well, even the baddest beast..."
+    },
+    {
+      "place": "Bosque de Cedros",
+      "speaker": "Rei",
+      "es": "Che, me pregunto... ¿Qué carajo hacías ahí tirado solo, eh?",
+      "en": "I wonder... What were you doing out there by yourself, hm?"
+    },
+    {
+      "place": "Bosque de Cedros",
+      "speaker": "Teepo",
+      "es": "Che, ¿y ese quién es?",
+      "en": "Who is that, anyway?"
+    },
+    {
+      "place": "Pueblo McNeil",
+      "speaker": "Teepo",
+      "es": "¡Ja ja ja! ¡No me agarrás ni en pedo!",
+      "en": "Ha ha ha! You'll never catch me!!"
+    },
+    {
+      "place": "Granja McNeil",
+      "speaker": "Teepo",
+      "es": "Esa pasó raspando, ¿no, Rei?",
+      "en": "That was close, wasn't it, Rei?"
+    },
+    {
+      "place": "Región de Yraall",
+      "speaker": "Garr",
+      "es": "Parece que quedamos varados un rato... Vamos a ver qué pasa en la aldea, ¿no?",
+      "en": "I guess we're stuck here for a while... Let's go see what's happening in the village, hm?"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Campamento y Viaje",
+      "desc": "Conversaciones del grupo junto al fuego",
+      "lines": 190,
+      "translated": 190
+    },
+    {
+      "name": "Bosque de Cedros",
+      "desc": "La casa de Rei y Teepo, y el bosque",
+      "lines": 219,
+      "translated": 216
+    },
+    {
+      "name": "Mina Dauna",
+      "desc": "El prólogo del despertar del dragón",
+      "lines": 55,
+      "translated": 55
+    },
+    {
+      "name": "Minijuego de Pesca",
+      "desc": "Todas las capturas y la tienda Manillo",
+      "lines": 129,
+      "translated": 129
+    },
+    {
+      "name": "Balio y Sunder",
+      "desc": "El encuentro con los hermanos",
+      "lines": 40,
+      "translated": 37
+    },
+    {
+      "name": "Maestro Mygas",
+      "desc": "Aprendiendo magia con el maestro",
+      "lines": 15,
+      "translated": 15
+    },
+    {
+      "name": "Granja McNeil",
+      "desc": "El trabajo con Loki y la granja",
+      "lines": 83,
+      "translated": 83
+    },
+    {
+      "name": "Mansión McNeil",
+      "desc": "El asalto nocturno a la mansión",
+      "lines": 288,
+      "translated": 287
+    },
+    {
+      "name": "Pueblo McNeil",
+      "desc": "Charlas con los vecinos del pueblo",
+      "lines": 83,
+      "translated": 83
+    },
+    {
+      "name": "Pueblo McNeil (Después)",
+      "desc": "Lo que pasa en el pueblo tras el golpe",
+      "lines": 14,
+      "translated": 14
+    },
+    {
+      "name": "Monte Glaus",
+      "desc": "La subida hacia la cima y Nue",
+      "lines": 64,
+      "translated": 62
+    },
+    {
+      "name": "Mapa del Mundo",
+      "desc": "Nombres de regiones y zonas",
+      "lines": 63,
+      "translated": 62
+    },
+    {
+      "name": "Región de Yraall",
+      "desc": "La ruta hacia el sur",
+      "lines": 61,
+      "translated": 61
+    }
+  ]
+}

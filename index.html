@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breath of Fire III — Port Nativo para PC</title>
+  <meta name="description" content="Breath of Fire III de PlayStation 1 corriendo nativo en Windows, sin emuladores, fiel de principio a fin y con traducción al español argentino.">
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-wcolor="green">
+  <!-- BARRA SUPERIOR TRANSLÚCIDA ESTILO BOF III -->
+  <header class="bof-topbar" id="navbar">
+    <div class="topbar-inner">
+      <a class="topbar-brand" href="#inicio">
+        <img src="./assets/logo.png" alt="Breath of Fire III" class="topbar-logo">
+        <span class="topbar-tag">PORT PC</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Navegación principal">
+        <a href="#novedades"><span class="hand-mini" aria-hidden="true"></span>Qué trae</a>
+        <a href="#config"><span class="hand-mini" aria-hidden="true"></span>Modos</a>
+        <a href="#dialogos"><span class="hand-mini" aria-hidden="true"></span>En Argentino</a>
+        <a href="#diario"><span class="hand-mini" aria-hidden="true"></span>Cómo jugar</a>
+        <a href="#faq"><span class="hand-mini" aria-hidden="true"></span>Dudas</a>
+      </nav>
+
+      <!-- Selector rápido de Color Caja (como en Config de BoF III) -->
+      <div class="wcolor-picker" role="group" aria-label="Color de caja">
+        <span class="wcolor-label">Color Caja</span>
+        <button type="button" class="wc-dot wc-green active" data-wc="green" title="Verde clásico (BoF III)"></button>
+        <button type="button" class="wc-dot wc-blue" data-wc="blue" title="Azul"></button>
+        <button type="button" class="wc-dot wc-crimson" data-wc="crimson" title="Bordo"></button>
+        <button type="button" class="wc-dot wc-slate" data-wc="slate" title="Pizarra"></button>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. PANTALLA DE TÍTULO ESTILO BOF III -->
+  <section class="title-screen" id="inicio">
+    <canvas class="mural-canvas" id="muralCanvas" aria-hidden="true"></canvas>
+    <div class="mural-vignette" aria-hidden="true"></div>
+    <div class="mural-carving" aria-hidden="true"></div>
+
+    <div class="container title-stage">
+      <div class="bof-bar title-pill">
+        <span class="status-dot"></span>
+        <span>PORT NATIVO PARA WINDOWS · SIN EMULADOR · GRATIS</span>
+      </div>
+
+      <div class="logo-wrap">
+        <div class="logo-aura" aria-hidden="true"></div>
+        <img src="./assets/logo.png" alt="Breath of Fire III" class="hero-logo">
+      </div>
+
+      <p class="title-lead">
+        El clásico de PlayStation 1 corriendo directo en tu PC, <strong>fiel 1 a 1</strong> desde la Mina Dauna hasta el final,
+        con música original y <strong>traducción al español argentino</strong>.
+      </p>
+
+      <!-- MENÚ DE PANTALLA DE TÍTULO ESTILO BOF III -->
+      <div class="title-menu-wrap">
+        <div class="bof-window title-menu" id="titleMenu">
+          <a class="bof-row menu-opt active" href="#diario">
+            <span class="bof-hand" aria-hidden="true"></span>
+            <span class="opt-label">PARTIDA NUEVA</span>
+            <span class="opt-sep"></span>
+            <span class="opt-val">Cómo empezar</span>
+          </a>
+          <a class="bof-row menu-opt" href="#novedades">
+            <span class="bof-hand" aria-hidden="true"></span>
+            <span class="opt-label">CARACTERÍSTICAS</span>
+            <span class="opt-sep"></span>
+            <span class="opt-val">Qué incluye</span>
+          </a>
+          <a class="bof-row menu-opt" href="#dialogos">
+            <span class="bof-hand" aria-hidden="true"></span>
+            <span class="opt-label">ESPAÑOL ARGENTINO</span>
+            <span class="opt-sep"></span>
+            <span class="opt-val" id="heroLinesVal">+2.500 líneas</span>
+          </a>
+        </div>
+        <div class="press-start">PRESS START · O ELEGÍ UNA OPCIÓN</div>
+      </div>
+
+      <!-- Mini barra de estado estilo HP/AP de BoF III -->
+      <div class="bof-bar hero-status-bar">
+        <div class="mini-stat">
+          <span class="ms-lbl">HISTORIA</span>
+          <span class="ms-val gold">100% COMPLETA</span>
+        </div>
+        <span class="ms-div"></span>
+        <div class="mini-stat">
+          <span class="ms-lbl">EMULADOR</span>
+          <span class="ms-val">NO NECESITA</span>
+        </div>
+        <span class="ms-div"></span>
+        <div class="mini-stat">
+          <span class="ms-lbl">MEMORY CARD</span>
+          <span class="ms-val">COMPATIBLE DUCKSTATION</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. QUÉ TRAE (VENTANAS AUTÉNTICAS DE BOF III) -->
+  <section class="bof-section" id="novedades">
+    <div class="container">
+      <div class="sec-title-wrap reveal">
+        <div class="bof-bar sec-title-bar">
+          <span class="bar-gem">◆</span>
+          <span>Opciones y Características del Port</span>
+        </div>
+        <h2>El Breath of Fire III de siempre, sin vueltas</h2>
+        <p>Hecho para abrir y jugar en Windows, respetando cada detalle del original de 1997.</p>
+      </div>
+
+      <div class="bof-grid-3">
+        <article class="bof-card-unit reveal">
+          <div class="bof-bar card-bar">01 · Historia Completa</div>
+          <div class="bof-window card-win">
+            <div class="bof-row card-body">
+              <h3>Fiel de principio a fin</h3>
+              <p>Desde el prólogo del dragoncito en la Mina Dauna hasta el final y los créditos con <em>Pure Again</em>. Pesca, maestros, hadas y jefes intactos.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bof-card-unit reveal">
+          <div class="bof-bar card-bar">02 · Nativo en PC</div>
+          <div class="bof-window card-win">
+            <div class="bof-row card-body">
+              <h3>Sin emuladores</h3>
+              <p>Corre directo en Windows como cualquier juego de PC. Nada de buscar plugins, configurar BIOS ni pelearte con controles.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bof-card-unit reveal">
+          <div class="bof-bar card-bar">03 · Idioma Opcional</div>
+          <div class="bof-window card-win">
+            <div class="bof-row card-body">
+              <h3>Español Argentino</h3>
+              <p>Traducido a mano con voseo real y toda la chispa de Teepo, Rei y Bunyan. Al abrirlo elegís si lo jugás en inglés o en argentino.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bof-card-unit reveal">
+          <div class="bof-bar card-bar">04 · Audio y Video</div>
+          <div class="bof-window card-win">
+            <div class="bof-row card-body">
+              <h3>Sonido e intro originales</h3>
+              <p>Música, efectos de combate, la intro animada de Capcom y la pista de audio del disco reproducidos tal cual en la consola.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bof-card-unit reveal">
+          <div class="bof-bar card-bar">05 · Guardado</div>
+          <div class="bof-window card-win">
+            <div class="bof-row card-body">
+              <h3>Diario y Memory Card</h3>
+              <p>Guardás en el diario como toda la vida. Usa el formato estándar de 128 KB compatible con DuckStation por si traés tu partida.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bof-card-unit reveal">
+          <div class="bof-bar card-bar">06 · Comodidades</div>
+          <div class="bof-window card-win">
+            <div class="bof-row card-body">
+              <h3>Extras con F1 y Espacio</h3>
+              <p>Turbo ×4 con la barra espaciadora y menú rápido dentro del juego con <strong>F1</strong> para desactivar encuentros aleatorios cuando quieras.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CONFIGURACIÓN DE PARTIDA (CLÁSICO VS EDICIÓN ARGENTINA) -->
+  <section class="bof-section bof-section-alt" id="config">
+    <div class="container">
+      <div class="sec-title-wrap reveal">
+        <div class="bof-bar sec-title-bar">
+          <span class="bar-gem">◆</span>
+          <span>Config · Elegí tu estilo de partida</span>
+        </div>
+        <h2>Igual al original o con extras</h2>
+        <p>Si no activás nada, corre 100% clásico. Y como en el juego, podés cambiar el <strong>Color Caja</strong> acá mismo.</p>
+      </div>
+
+      <div class="config-grid">
+        <!-- Ventana 1: Modo Clásico -->
+        <div class="config-col reveal">
+          <div class="bof-bar config-bar">
+            <span>Modo Clásico (1997)</span>
+            <span class="bar-tag">PURO</span>
+          </div>
+          <div class="bof-window">
+            <div class="bof-row cfg-row">
+              <span class="bof-hand" aria-hidden="true"></span>
+              <span class="cfg-k">Idioma</span>
+              <span class="opt-sep"></span>
+              <span class="cfg-v">English</span>
+            </div>
+            <div class="bof-row cfg-row">
+              <span class="bof-hand" aria-hidden="true"></span>
+              <span class="cfg-k">Velocidad</span>
+              <span class="opt-sep"></span>
+              <span class="cfg-v">Original (30 fps)</span>
+            </div>
+            <div class="bof-row cfg-row">
+              <span class="bof-hand" aria-hidden="true"></span>
+              <span class="cfg-k">Encuentros</span>
+              <span class="opt-sep"></span>
+              <span class="cfg-v">Clásicos</span>
+            </div>
+            <div class="bof-row cfg-row">
+              <span class="bof-hand" aria-hidden="true"></span>
+              <span class="cfg-k">Guardado</span>
+              <span class="opt-sep"></span>
+              <span class="cfg-v">Diario (.mcr)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ventana 2: Edición Argentina + Extras -->
+        <div class="config-col reveal">
+          <div class="bof-bar config-bar config-bar-gold">
+            <span>Edición Argentina + Extras</span>
+            <span class="bar-tag tag-gold">RECOMENDADO</span>
+          </div>
+          <div class="bof-window window-highlight">
+            <div class="bof-row cfg-row">
+              <span class="bof-hand" aria-hidden="true"></span>
+              <span class="cfg-k">Idioma</span>
+              <span class="opt-sep"></span>
+              <span class="cfg-v gold">Español Argentino</span>
+            </div>
+            <div class="bof-row cfg-row">
+              <span class="bof-hand" aria-hidden="true"></span>
+              <span class="cfg-k">Turbo</span>
+              <span class="opt-sep"></span>
+              <span class="cfg-v gold">Espacio (×4)</span>
+            </div>
+            <div class="bof-row cfg-row">
+              <span class="bof-hand" aria-hidden="true"></span>
+              <span class="cfg-k">Sin encuentros</span>
+              <span class="opt-sep"></span>
+              <span class="cfg-v gold">Menú F1 (Sí/No)</span>
+            </div>
+            <div class="bof-row cfg-row cfg-row-color">
+              <span class="bof-hand" aria-hidden="true"></span>
+              <span class="cfg-k">Color Caja</span>
+              <span class="opt-sep"></span>
+              <div class="cfg-swatches">
+                <button type="button" class="sw-btn active" data-wc="green">1</button>
+                <button type="button" class="sw-btn" data-wc="blue">2</button>
+                <button type="button" class="sw-btn" data-wc="crimson">3</button>
+                <button type="button" class="sw-btn" data-wc="slate">4</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CAJA DE DIÁLOGO AUTÉNTICA EN ARGENTINO -->
+  <section class="bof-section" id="dialogos">
+    <div class="container">
+      <div class="sec-title-wrap reveal">
+        <div class="bof-bar sec-title-bar">
+          <span class="bar-gem">◆</span>
+          <span>Traducción al Español Argentino</span>
+        </div>
+        <h2>Así se lee dentro del juego</h2>
+        <p>Diálogos reales cargados en vivo. Tocá la caja para apurar el texto o compará con el inglés.</p>
+      </div>
+
+      <div class="dialog-shell reveal">
+        <div class="dialog-top-row">
+          <div class="bof-bar dialog-place-bar" id="scPlace">Cargando escena…</div>
+          <div class="dialog-lang-tabs">
+            <button type="button" class="bof-tab active" id="scBtnEs">Español Arg.</button>
+            <button type="button" class="bof-tab" id="scBtnEn">English</button>
+          </div>
+        </div>
+
+        <!-- AUTÉNTICA CAJA DE DIÁLOGO DE BOF III (BORDE PLATEADO DOBLE + TEXTURA VERDE) -->
+        <div class="bof-dialog-box" id="scWindow" title="Hacé click para completar el texto">
+          <div class="dialog-speaker" id="scSpeaker">Teepo</div>
+          <p class="dialog-text" id="scQuote">Cargando diálogo…</p>
+          <span class="dialog-arrow" id="scCaret" aria-hidden="true">▼</span>
+        </div>
+
+        <div class="dialog-controls">
+          <div class="dialog-dots" id="scDots"></div>
+          <button type="button" class="bof-action-btn" id="scNext">
+            <span class="bof-hand-inline" aria-hidden="true"></span>
+            <span>Siguiente frase</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Zonas traducidas en ventana de BoF III -->
+      <div class="zones-panel reveal">
+        <div class="bof-bar zones-title-bar">
+          <span>Zonas ya traducidas</span>
+          <span class="zones-count" id="zonesSummary"></span>
+        </div>
+        <div class="bof-window zones-window">
+          <div class="zones-grid" id="zonesGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DIARIO DE GUARDADO: CÓMO EMPEZAR + CONTROLES + DUDAS -->
+  <section class="bof-section bof-section-alt" id="diario">
+    <div class="container">
+      <div class="sec-title-wrap reveal">
+        <div class="bof-bar sec-title-bar">
+          <span class="bar-gem">◆</span>
+          <span>Diario · Cómo empezar a jugar</span>
+        </div>
+        <h2>Arrancá en 3 pasos simples</h2>
+        <p>El proyecto es gratuito y no incluye archivos del juego: solo hace falta tu propia copia de PS1.</p>
+      </div>
+
+      <div class="diary-grid">
+        <div class="reveal">
+          <div class="bof-bar config-bar"><span>Pasos iniciales</span></div>
+          <div class="bof-window">
+            <div class="bof-row step-row">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Tu disco original</strong>
+                <p>Tené a mano la imagen de <em>Breath of Fire III (USA)</em> (Track 1 datos + Track 2 audio).</p>
+              </div>
+            </div>
+            <div class="bof-row step-row">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Abrí bof3.exe</strong>
+                <p>La primera vez te pide elegir tu disco y lo deja guardado automáticamente.</p>
+              </div>
+            </div>
+            <div class="bof-row step-row">
+              <span class="step-num">3</span>
+              <div>
+                <strong>Elegí idioma y jugá</strong>
+                <p>Seleccionás <em>English</em> o <em>Español Argentino</em>. En partida, <strong>F1</strong> abre las opciones.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="bof-bar config-bar"><span>Controles en teclado</span></div>
+          <div class="bof-window">
+            <div class="pad-rows">
+              <div class="bof-row pad-item"><kbd>Flechas</kbd><span class="opt-sep"></span><span>Moverse</span></div>
+              <div class="bof-row pad-item"><kbd>Z</kbd><span class="opt-sep"></span><span>Confirmar (×)</span></div>
+              <div class="bof-row pad-item"><kbd>X</kbd><span class="opt-sep"></span><span>Cancelar (○)</span></div>
+              <div class="bof-row pad-item"><kbd>A / S</kbd><span class="opt-sep"></span><span>Cuadrado / Menú</span></div>
+              <div class="bof-row pad-item"><kbd>Enter</kbd><span class="opt-sep"></span><span>Start</span></div>
+              <div class="bof-row pad-item"><kbd>Q / W</kbd><span class="opt-sep"></span><span>L1 / R1</span></div>
+              <div class="bof-row pad-item"><kbd>Espacio</kbd><span class="opt-sep"></span><span class="gold">Turbo ×4</span></div>
+              <div class="bof-row pad-item"><kbd>F1</kbd><span class="opt-sep"></span><span class="gold">Opciones Port</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ en ventana de BoF III -->
+      <div class="faq-wrap reveal" id="faq">
+        <div class="bof-bar config-bar"><span>Preguntas frecuentes</span></div>
+        <div class="bof-window faq-window">
+          <details class="bof-row faq-row" open>
+            <summary><span class="bof-hand" aria-hidden="true"></span><span>¿Necesito bajar un emulador?</span></summary>
+            <p>No. Corre nativo en Windows sin plugins ni configuraciones raras.</p>
+          </details>
+          <details class="bof-row faq-row">
+            <summary><span class="bof-hand" aria-hidden="true"></span><span>¿El proyecto trae el juego incluido?</span></summary>
+            <p>No. Por respeto y legalidad no incluye ningún archivo del disco original; funciona con tu propia copia.</p>
+          </details>
+          <details class="bof-row faq-row">
+            <summary><span class="bof-hand" aria-hidden="true"></span><span>¿La traducción al español argentino está completa?</span></summary>
+            <p>Está en marcha: todos los menús, ítems, habilidades, pesca, campamento y las primeras horas ya están traducidos, y se sigue ampliando. Podés cambiar a inglés en cualquier momento.</p>
+          </details>
+          <details class="bof-row faq-row">
+            <summary><span class="bof-hand" aria-hidden="true"></span><span>¿Sirve mi partida vieja de DuckStation?</span></summary>
+            <p>Sí. Usa la misma Memory Card estándar de 128 KB (<code>memcard1.mcr</code>).</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bof-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">BREATH OF FIRE III · PORT NATIVO</div>
+        <p class="footer-copy">
+          Proyecto fan gratuito y sin fines de lucro. Breath of Fire III es propiedad de Capcom.
+          Esta web no aloja ni distribuye archivos del juego original.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Arriba</a>
+        <a href="#novedades">Características</a>
+        <a href="#dialogos">En Argentino</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
