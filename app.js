@@ -200,10 +200,21 @@
     state.quotes = data.quotes || [];
     renderQuote();
 
-    const rounded = Math.floor((data.stats.translatedLines || 2500) / 100) * 100;
-    $("heroLinesVal").textContent = `+${rounded.toLocaleString("es-AR")} líneas`;
+    const stats = data.stats || {};
+    const rounded = Math.floor((stats.translatedLines || 4500) / 100) * 100;
+    const storyPct = stats.storyPercent || 45;
+    const sysPct = stats.systemPercent || 97;
+
+    $("heroLinesVal").textContent = `~${storyPct}% · +${rounded.toLocaleString("es-AR")} lín.`;
+    $("progressTotalLines").textContent = `${(stats.translatedLines || 4500).toLocaleString("es-AR")} líneas traducidas`;
+    $("storyPctVal").textContent = `~${storyPct}%`;
+    if (stats.storyEstimate) $("storyEstVal").textContent = `(${stats.storyEstimate})`;
+    $("storyBar").style.width = `${storyPct}%`;
+    $("systemPctVal").textContent = `~${sysPct}%`;
+    $("systemBar").style.width = `${sysPct}%`;
+
     $("zonesSummary").textContent =
-      `${data.stats.translatedZones} zonas · ${data.stats.systemLines.toLocaleString("es-AR")} líneas de menús e ítems`;
+      `${stats.translatedZones} regiones · ${(stats.systemLines || 0).toLocaleString("es-AR")} líneas de menús e ítems`;
 
     $("zonesGrid").innerHTML = (data.zones || [])
       .map(

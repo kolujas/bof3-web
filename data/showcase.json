@@ -1,13 +1,16 @@
 {
   "stats": {
-    "translatedLines": 2584,
-    "totalLines": 2628,
-    "translatedZones": 13,
-    "systemLines": 1324
+    "translatedLines": 4517,
+    "totalLines": 4568,
+    "translatedZones": 12,
+    "systemLines": 1324,
+    "storyPercent": 45,
+    "storyEstimate": "~2.500 de 5.746 diálogos",
+    "systemPercent": 97
   },
   "quotes": [
     {
-      "place": "Dauna Mine",
+      "place": "Mina Dauna",
       "speaker": "Gary",
       "es": "Y bueno, hasta el bicho más picante...",
       "en": "Well, even the baddest beast..."
@@ -45,22 +48,64 @@
   ],
   "zones": [
     {
-      "name": "Campamento y Viaje",
-      "desc": "Conversaciones del grupo junto al fuego",
-      "lines": 190,
-      "translated": 190
-    },
-    {
-      "name": "Bosque de Cedros",
-      "desc": "La casa de Rei y Teepo, y el bosque",
-      "lines": 219,
-      "translated": 216
-    },
-    {
       "name": "Mina Dauna",
       "desc": "El prólogo del despertar del dragón",
       "lines": 55,
       "translated": 55
+    },
+    {
+      "name": "Bosque de Cedros",
+      "desc": "La casa de Rei y Teepo, y Bunyan",
+      "lines": 219,
+      "translated": 216
+    },
+    {
+      "name": "Pueblo y Granja McNeil",
+      "desc": "Vecinos, Loki y el encargo del pueblo",
+      "lines": 180,
+      "translated": 180
+    },
+    {
+      "name": "Mansión McNeil",
+      "desc": "El asalto nocturno y Balio y Sunder",
+      "lines": 328,
+      "translated": 324
+    },
+    {
+      "name": "Yraall y Monte Glaus",
+      "desc": "La ruta hacia el sur y el encuentro con Nue",
+      "lines": 125,
+      "translated": 123
+    },
+    {
+      "name": "Wyndia y Castillo",
+      "desc": "La ciudad, el castillo, pasaportes y catacumbas",
+      "lines": 888,
+      "translated": 886
+    },
+    {
+      "name": "Yggdrasil y Genmel",
+      "desc": "El torneo, la Arena Mutante y el bosque",
+      "lines": 240,
+      "translated": 240
+    },
+    {
+      "name": "Rhapala y Urkan Tapa",
+      "desc": "La ciudad portuaria y las tierras de los Guardianes",
+      "lines": 411,
+      "translated": 410
+    },
+    {
+      "name": "Ciudad Chatarra y Boumore",
+      "desc": "El camino del desierto y sus alrededores",
+      "lines": 271,
+      "translated": 267
+    },
+    {
+      "name": "Maestro Mygas",
+      "desc": "Entrenamiento y magias con el maestro",
+      "lines": 15,
+      "translated": 15
     },
     {
       "name": "Minijuego de Pesca",
@@ -69,58 +114,10 @@
       "translated": 129
     },
     {
-      "name": "Balio y Sunder",
-      "desc": "El encuentro con los hermanos",
-      "lines": 40,
-      "translated": 37
-    },
-    {
-      "name": "Maestro Mygas",
-      "desc": "Aprendiendo magia con el maestro",
-      "lines": 15,
-      "translated": 15
-    },
-    {
-      "name": "Granja McNeil",
-      "desc": "El trabajo con Loki y la granja",
-      "lines": 83,
-      "translated": 83
-    },
-    {
-      "name": "Mansión McNeil",
-      "desc": "El asalto nocturno a la mansión",
-      "lines": 288,
-      "translated": 287
-    },
-    {
-      "name": "Pueblo McNeil",
-      "desc": "Charlas con los vecinos del pueblo",
-      "lines": 83,
-      "translated": 83
-    },
-    {
-      "name": "Pueblo McNeil (Después)",
-      "desc": "Lo que pasa en el pueblo tras el golpe",
-      "lines": 14,
-      "translated": 14
-    },
-    {
-      "name": "Monte Glaus",
-      "desc": "La subida hacia la cima y Nue",
-      "lines": 64,
-      "translated": 62
-    },
-    {
-      "name": "Mapa del Mundo",
-      "desc": "Nombres de regiones y zonas",
-      "lines": 63,
-      "translated": 62
-    },
-    {
-      "name": "Región de Yraall",
-      "desc": "La ruta hacia el sur",
-      "lines": 61,
-      "translated": 61
+      "name": "Campamento y Viaje",
+      "desc": "Charlas junto al fuego y mapa del mundo",
+      "lines": 253,
+      "translated": 252
     }
   ]
 }

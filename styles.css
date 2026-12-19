@@ -911,6 +911,78 @@ a {
   transform: translateY(-1px);
 }
 
+/* Progreso de traducción (barras estilo HP/AP de BoF III) */
+.progress-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.prog-row {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prog-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.prog-name {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.prog-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.prog-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.bof-meter {
+  height: 12px;
+  background: rgba(0, 0, 0, 0.58);
+  border: 2px solid var(--frame-inner);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+.bof-meter i {
+  display: block;
+  height: 100%;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.meter-story {
+  background: linear-gradient(90deg, #c98319 0%, #ffe066 65%, #fff3b0 100%);
+  box-shadow: 0 0 10px rgba(255, 224, 102, 0.45);
+}
+
+.meter-sys {
+  background: linear-gradient(90deg, #279c52 0%, #5ee68a 70%, #b8ffd0 100%);
+  box-shadow: 0 0 10px rgba(94, 230, 138, 0.4);
+}
+
+.prog-note {
+  padding: 9px 14px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
 /* Zonas traducidas */
 .zones-panel {
   display: flex;
